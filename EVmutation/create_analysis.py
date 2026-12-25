@@ -13,9 +13,9 @@ import tools #used only for reading fasta file
 
 #assumes plmc executable is accessible (in the PATH)
 def run_plmc(model_params="", focus="", fasta="", eij_lambda=16.2, hi_lambda=0.01, iterations=500, stepsize=0.2, alphabet ="-ACDEFGHIKLMNPQRSTVWY", quiet=False):
-	if fasta is "":
+	if fasta == "":
 		raise RuntimeError("Cannot run PLMC without a multiple sequence alignment.")
-	if focus is "":
+	if focus == "":
 		raise RuntimeError("Cannot run PLMC without a focus sequence.")
 	if model_params == None or len(model_params) < 1:
 		model_params = focus + ".model_params"
@@ -60,7 +60,7 @@ def create_analysis(fasta="", focus="", model_params="", mutations="", skip_plmc
 		elif space not in nonalpha and len(nonalpha) > 0: #space character not specified
 			space = nonalpha[0]
 			nonalpha = nonalpha[1:]
-		else:	#soace character specified
+		else:	#space character specified
 			nonalpha = [nonalpha[i] for i in range(len(nonalpha)) if nonalpha[i] != space]
 		alphabet = "".join(sorted([alphabet[i] for i in range(len(alphabet)) if alphabet[i] not in nonalpha and alphabet[i] != space])) #remove "gap" characters
 		alphabet = str(space) + alphabet + "".join(nonalpha)
@@ -70,7 +70,7 @@ def create_analysis(fasta="", focus="", model_params="", mutations="", skip_plmc
 		for k,v in list(seqs.items()):
 			if not re.match("[" + alphabet + "]+", v, re.IGNORECASE):
 				del seqs[k]
-	if model_params is "":
+	if model_params == "":
 		model_params = focus + ".model_params"
 
 	#run plmc

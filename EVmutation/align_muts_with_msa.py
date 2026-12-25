@@ -154,8 +154,8 @@ if __name__ == '__main__':
 	parser.add_argument('focus', type=str, default="", help="the focus sequence in the multiple sequence alignment")
 	parser.add_argument('mutations', type=str, default="AA_muts.csv", metavar='PATH', help="path to CSV file containing mutants")
 	parser.add_argument('--outfile', type=str, metavar='PATH', default="", help="path to the output file")
-	parser.add_argument('--pos_col', type=int, default=0, help="index of the column containing the position (mutation information")
-	parser.add_argument('--mode', choices={'align', 'unalign'}, default="align", help="whether to align your mutations with the MSA, or to unalign them (align them with the original sequence")
+	parser.add_argument('--pos_col', type=int, default=0, help="index of the column containing the position (mutation information)")
+	parser.add_argument('--mode', choices={'align', 'unalign'}, default="align", help="whether to align your mutations with the MSA, or to unalign them (align them with the original sequence)")
 	args = parser.parse_args()
 	
 	if args.mode == "align":
